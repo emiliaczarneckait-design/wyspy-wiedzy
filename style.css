@@ -13,7 +13,7 @@ button{cursor:pointer;min-height:44px;border-radius:14px;border:1px solid var(--
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .primary{background:var(--pink);border-color:var(--pink);color:#2a0b1f}
 header{display:flex;align-items:center;gap:12px;padding:14px 16px 4px;max-width:1100px;margin:auto}
-h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0;font-weight:900;letter-spacing:-.01em}
+h1{font-size:clamp(23px,6vw,40px);line-height:1.05;margin:0;font-weight:900;letter-spacing:-.01em}
 #sync{color:var(--mute);font-size:13px;font-weight:700}
 .streak{margin-left:auto;display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:900;white-space:nowrap}
 .streak svg{width:18px;height:18px}
@@ -66,7 +66,8 @@ h3{font-size:18px;margin:22px 0 8px;font-weight:900}
 input[type=text],input[type=search],textarea,select{width:100%;font-size:16px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
 textarea{min-height:90px;resize:vertical}
 label{display:block;font-weight:800;margin:12px 0 6px}
-details{margin-top:26px;background:var(--card);border-radius:18px;padding:4px 14px 14px;border:1px solid var(--line)}
+details{margin-top:14px;background:var(--card);border-radius:18px;padding:4px 14px;border:1px solid var(--line)}
+details[open]{padding-bottom:14px}
 summary{cursor:pointer;font-weight:800;padding:10px 0}
 .sw{display:flex;gap:8px;flex-wrap:wrap}
 .sw button{width:44px;height:44px;padding:0;border-radius:50%;background:var(--c);border:3px solid transparent}
@@ -107,13 +108,33 @@ main{padding-bottom:110px}
 .logstats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .logstats b{display:block;font-size:34px;line-height:1;font-weight:900;color:var(--c,var(--mint))}
 .logstats span{color:var(--mute);font-size:13px;font-weight:700}
-.logrow{display:grid;grid-template-columns:minmax(70px,.6fr) auto auto;gap:8px}
+.logrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .logrow input{font-size:18px;font-weight:800}
-@media(max-width:420px){.logrow{grid-template-columns:1fr 1fr}.logrow input{grid-column:1/-1}}
 .chk{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:12px}
 .chk input{width:22px;height:22px}
 .gen{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 @media(min-width:900px){
   .wrap2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+}
+button:disabled{opacity:.35;cursor:default}
+.rowwrap.solo{grid-template-columns:1fr}
+.dock button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uses{display:flex;flex-wrap:wrap;gap:4px 20px}.uses .chk{margin:0;min-height:44px}
+input[type=date],input[type=number]{width:100%;font-size:16px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;-webkit-appearance:none;appearance:none}
+.topics{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.topics li{display:flex;gap:6px}
+.topics li>button:not(.topic){flex:none;width:44px;padding:0}
+.topic{flex:1;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);padding:10px 14px}
+.topic span{flex:1;overflow-wrap:anywhere}
+.topic i{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--c);display:grid;place-items:center;font-style:normal;line-height:1}
+.topic.done i{background:var(--c);color:var(--bg)}
+.topic.done span{color:var(--mute);text-decoration:line-through}
+.topic small{color:var(--mute);font-size:13px;white-space:nowrap}
+.topic small.now{color:var(--pink)}
+@media(min-width:900px){
+  /* On wide screens the action bar sits in the page, so it never covers the content. */
+  .dock{position:static;margin:0 auto;padding:4px 16px 0;background:none;max-width:1100px;justify-content:start;grid-template-columns:minmax(0,420px) auto}
+  .dock:has(#dockAdd[hidden]){grid-template-columns:minmax(0,420px)}
+  main{padding-bottom:48px}#toast{bottom:24px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
